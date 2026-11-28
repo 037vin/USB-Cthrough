@@ -68,3 +68,5 @@ amogus.*
 # plugin-generated files
 jlcpcb/
 *.kicad_dru
+# except the project's own rules (P1 at the board edge, NPTH holes): keep it if a plugin offers to overwrite it
+!cthruv2.kicad_dru

@@ -1,0 +1,11 @@
+(version 1)
+
+# The board's copper-to-edge clearance is 0.3 mm (JLC asks 0.2 mm for a routed edge). Zones keep it everywhere.
+
+(rule "P1 straddles the board edge: its contacts and their feeds run to it"
+	(constraint edge_clearance (min 0mm))
+	(condition "A.Type != 'Zone' && B.Type != 'Zone' && (A.intersectsCourtyard('P1') || B.intersectsCourtyard('P1'))"))
+
+(rule "NPTH holes are drilled, not routed: hole_clearance (0.2 mm, JLC's NPTH to copper) covers them"
+	(constraint edge_clearance (min 0mm))
+	(condition "A.Type != 'Zone' && B.Type != 'Zone' && (A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical')"))

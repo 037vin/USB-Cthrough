@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "0dd352b9-9e75-4b55-87aa-6b1e0abe2c19")
 	(paper "A4")
+	(title_block
+		(title "USB Cthrough")
+		(date "2026-11-29")
+		(rev "4")
+	)
 	(lib_symbols
 		(symbol "Connector:USB_C_Plug"
 			(pin_names
@@ -2884,12 +2889,6 @@
 		(uuid "5d05c0cb-071a-49f7-9876-bc0c15794659")
 	)
 	(junction
-		(at 194.31 105.41)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "602cace9-fb48-41b6-8e24-07202b4fa3cb")
-	)
-	(junction
 		(at 125.73 160.02)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2974,16 +2973,6 @@
 			(type default)
 		)
 		(uuid "1a54858c-01ec-4687-ab9e-604e3cd03a4e")
-	)
-	(wire
-		(pts
-			(xy 194.31 102.87) (xy 194.31 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2308f93e-090a-4920-bb0c-eabd45951a04")
 	)
 	(wire
 		(pts
@@ -3117,16 +3106,6 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 95.25) (xy 194.31 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6ea8b05-a808-4c4a-a978-e88e44a84eff")
-	)
-	(wire
-		(pts
 			(xy 115.57 160.02) (xy 118.11 160.02)
 		)
 		(stroke
@@ -3144,16 +3123,6 @@
 			(type default)
 		)
 		(uuid "ca7ecb7b-b328-4cc9-bf2f-f7f4161d3895")
-	)
-	(wire
-		(pts
-			(xy 198.12 102.87) (xy 194.31 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d775a847-a633-4a60-af78-9d888bc880f9")
 	)
 	(wire
 		(pts
@@ -3623,7 +3592,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "1a45b1af-5814-41fd-9137-ebb833c881d5")
 		(property "Reference" "J7"
@@ -3670,7 +3639,7 @@
 				)
 			)
 		)
-		(property "Description" "PPK2: 1 GND, 2 GND, 3 VOUT (VBUS to the device), 4 VIN (VBUS from the host), 5 GND. A jumper 3-4 passes VBUS through."
+		(property "Description" "PPK2: 1 GND; 2 and 3 OUT (VBUS to the device, PPK2 VOUT); 4 and 5 IN (VBUS from the host, PPK2 VIN). A jumper 3-4 passes VBUS through."
 			(at 203.2 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -3770,7 +3739,18 @@
 				)
 			)
 		)
-		(property "LCSC_ID" "C709359"
+		(property "LCSC" "C709359"
+			(at 95.25 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.04,1.71"
 			(at 95.25 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -3920,17 +3900,6 @@
 			)
 		)
 		(property "Description" "Not fitted: a 1210 0R here passes VBUS permanently. Never fit it while a PPK2 is on J7."
-			(at 175.26 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC_ID" "C175856"
 			(at 175.26 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4282,7 +4251,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "71a2ba3a-de59-417c-8b11-1a7f7a17a0a2")
@@ -4358,84 +4327,6 @@
 			(project "cthruv2"
 				(path "/0dd352b9-9e75-4b55-87aa-6b1e0abe2c19"
 					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 194.31 95.25 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "97422178-18e9-48aa-9825-fd490d28548a")
-		(property "Reference" "#PWR07"
-			(at 187.96 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 191.1351 95.5668 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 194.31 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 194.31 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 194.31 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "79bf30a3-caa9-416b-85b4-fe7052c35a52")
-		)
-		(instances
-			(project "cthruv2"
-				(path "/0dd352b9-9e75-4b55-87aa-6b1e0abe2c19"
-					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -4661,7 +4552,29 @@
 				)
 			)
 		)
-		(property "LCSC_ID" "C319150"
+		(property "LCSC" "C319150"
+			(at 148.59 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 148.59 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Position Offset" "0.01,-0.63"
 			(at 148.59 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -4758,7 +4671,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d3cee9f0-5057-455e-8b57-f33885ae3ffa")
@@ -5072,6 +4985,68 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 194.31 105.41) (xy 194.31 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cccef533-5d6b-46d0-9730-f9d5a9a9c09b")
+	)
+	(wire
+		(pts
+			(xy 198.12 102.87) (xy 196.85 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15fa29dc-09c0-4ebb-8fd8-e1e37ab5ace8")
+	)
+	(wire
+		(pts
+			(xy 196.85 102.87) (xy 196.85 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2db07624-1a37-4d70-ad4e-aaa8cd47ddfb")
+	)
+	(wire
+		(pts
+			(xy 198.12 95.25) (xy 196.85 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60383496-d359-490a-8341-41cee523f00e")
+	)
+	(wire
+		(pts
+			(xy 196.85 95.25) (xy 196.85 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a11a04a5-d923-4b0a-aed7-4a5114897dd1")
+	)
+	(junction
+		(at 196.85 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e31c07bf-c795-4d5e-9d0f-7db1faa5e617")
+	)
+	(junction
+		(at 196.85 97.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "eefe6606-05c4-4d2d-86ed-0c237733f204")
 	)
 	(sheet_instances
 		(path "/"
