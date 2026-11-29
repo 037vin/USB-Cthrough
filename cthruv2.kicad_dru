@@ -1,0 +1,12 @@
+(version 1)
+
+# The board's copper-to-edge clearance is 0.3 mm (JLC asks 0.2 mm for a routed edge).
+# Zones, tracks and vias keep it; only P1's own pads and copper beside NPTH holes have rules of their own.
+
+(rule "P1's own pads: the plug's land puts its outer contacts 0.15 mm from the tongue's sides"
+	(constraint edge_clearance (min 0.1mm))
+	(condition "(A.Type == 'Pad' && A.memberOfFootprint('P1')) || (B.Type == 'Pad' && B.memberOfFootprint('P1'))"))
+
+(rule "NPTH holes are drilled, not routed: hole_clearance (0.2 mm, JLC's NPTH to copper) covers them"
+	(constraint edge_clearance (min 0mm))
+	(condition "A.Type != 'Zone' && B.Type != 'Zone' && (A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical')"))
