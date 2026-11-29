@@ -58,9 +58,16 @@ and six silkscreen items over pads (J1's outline, the ground squares, SBU2's lab
 - J7 is GND, OUT, OUT, IN, IN. Before, pins 2 and 5 were ground, so a jumper one pin off shorted the
   host's VBUS (4–5) or the PPK2's output (2–3) to ground.
 - Copper to the board edge is 0.3 mm (JLC asks 0.2 mm for a routed edge; it was 0.01 mm), so the routed
-  edge no longer exposes VBUS, VBUS_IN and ground side by side. `cthruv2.kicad_dru` exempts P1's contacts
-  and the copper that feeds them (the plug straddles the edge) and the NPTH holes (drilled, and held to
-  JLC's 0.2 mm by the hole clearance). Every pour keeps the 0.3 mm.
+  edge no longer exposes VBUS, VBUS_IN and ground side by side. Every pour, track and via keeps the
+  0.3 mm. `cthruv2.kicad_dru` lets P1's own pads come to 0.1 mm (its outer contacts sit 0.15 mm from the
+  tongue's sides: open item 4) and exempts copper beside the NPTH holes (drilled, and held to JLC's
+  0.2 mm by the hole clearance).
+- The four vias that joined P1's top and bottom contacts at the tongue's tip, 0.015 to 0.045 mm from
+  the routed edge, moved inward. The VBUS_IN pair now sits on the ends of A4/B9 and A9/B4, 0.315 mm from
+  the tip. The GND pair sits on A1/B12 and A12/B1, 0.32 mm from the tongue's side fillets, which is
+  about 1 mm inward. All four are now inside the contacts' pads, so order the vias filled and capped
+  (see the order page). The stubs that ran out to the old positions are gone, as are the two
+  zero-length tracks there.
 - The LCSC codes are in a field named `LCSC`, which the Fabrication Toolkit reads (it never read
   `LCSC_ID`). R1 lost v3's shunt code (C175856, 10 mΩ): it is a not-fitted 0 Ω link now.
 - Placement corrections for JLC, from JLC's own footprints: J1 `FT Position Offset` −0.04,1.71; P1
@@ -81,10 +88,9 @@ and six silkscreen items over pads (J1's outline, the ground squares, SBU2's lab
 3. **J1's B-row land is tighter than JLC's limits.** It is KiCad's stock land: 0.125 mm annular rings
    (JLC: 0.15 mm minimum), and holes under 0.3 mm from the neighbouring pins' copper on the inner layers.
    Confirm it passes JLC's DFM check, or that v3 did.
-4. **Vias at P1's tongue.** Four vias joining P1's top and bottom VBUS_IN and ground contacts sit 0.015 to
-   0.06 mm from the tongue's routed tip, and the tracks to them 0.12 to 0.18 mm. They are inside the P1
-   exemption above, but JLC asks 0.2 mm. If JLC's DFM objects, move the vias about 0.2 mm inward, onto the
-   contact ends.
+4. **P1's outer contacts are 0.15 mm from the tongue's sides** (A1, A12, B1, B12; the front shield pad
+   0.18 mm). JLC asks 0.2 mm. This is the plug's land: the tongue is as wide as the plug, so the pads
+   can't move. Confirm that JLC's DFM accepts it, or that v3 passed with it.
 
 ### To measure at bring-up
 
@@ -106,7 +112,6 @@ and six silkscreen items over pads (J1's outline, the ground squares, SBU2's lab
   were 0.8 mm too.
 - **J3's and J8's middle pins are ground**, so a jumper one pin off there shorts CC, VCONN or SBU to ground.
 - **J8's row sits 12.8 mm from the top row**, not 12.70: it fits a breadboard with a little force.
-- **Zero-length tracks:** two on VBUS_IN at (163.69, 111.07), one on each outer layer. Harmless.
 - **R1's paste:** printed on its unfitted lands, which leaves solder bumps. Fine for fitting a 0 Ω later.
 - **Stackup:** the board's stackup is a placeholder (In1 listed as 0.55 mm copper). Gerbers ignore it, but
   don't trust KiCad's impedance numbers.
@@ -121,14 +126,15 @@ and six silkscreen items over pads (J1's outline, the ground squares, SBU2's lab
   C319150 7,609, both extended parts).
 - Datasheets: the J1/P1 drawings and the connectors' and jumper's current ratings.
 - Impedance of the pairs on JLC's real stackup (USB 2.0 doesn't need it; USB 3 through this adapter would).
-- The board was edited by script and has not been opened and saved in KiCad's GUI since.
 
 ### Order page
 
 - **Board:** 6 layers, 0.8 mm (for the plug), JLC's 6-layer 0.8 mm stackup. No impedance control for USB 2.0.
 - **Finish:** ENIG, for the 0.5 mm-pitch USB-C lands.
-- **Vias:** 16 vias reach into pad openings (P1, J1 A6/A7, R1). Epoxy filled and capped stops solder
-  wicking into them; otherwise accept it as in v3.
+- **Vias:** choose epoxy filled and capped. Four vias sit inside P1's contact pads (A1/B12, A4/B9,
+  A9/B4, A12/B1). Left open, they would draw solder away from the plug's contacts. Seven more reach into
+  pad openings, as in v3: four at R1, two at J1 A6/A7, and one at P1 A4/B9's feed. The vias are
+  0.45 mm, inside JLC's 0.55 mm limit for filling.
 - **Assembly:** use the panel (`panel.json` adds rails and 4 fiducials; the single board has none). J1 and
   P1 are extended parts. Ask about P1's bottom row. Hand-solder the headers. Turn on "Exclude DNP".
 
